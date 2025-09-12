@@ -1,0 +1,8 @@
+{
+    "files.associations": {
+        "cmath": "cpp",
+        "core": "cpp",
+        "dense": "cpp",
+        "ostream": "cpp"
+    }
+}
