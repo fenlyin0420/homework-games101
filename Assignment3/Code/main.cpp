@@ -282,7 +282,7 @@ int main(int argc, const char** argv)
     float angle = 0.0f;
     bool command_line = false;
 
-    std::string assets_path = "D:/Practice/homework/Assignment3/Code/models";
+    std::string assets_path = "../models";
     std::string filename = "output.png";
     objl::Loader Loader;
     std::string obj_path = assets_path + "/spot/";
