@@ -104,6 +104,30 @@ Intersection BVHAccel::Intersect(const Ray& ray) const
 
 Intersection BVHAccel::getIntersection(BVHBuildNode* node, const Ray& ray) const
 {
-    // TODO Traverse the BVH to find intersection
-
+    // Traverse the BVH to find intersection
+    Intersection isect;
+    isect.happened = false;
+    
+    // Check if ray intersects this node's bounding box
+    std::array<int, 3> dirIsNeg = {int(ray.direction.x > 0), int(ray.direction.y > 0), int(ray.direction.z > 0)};
+    if (!node->bounds.IntersectP(ray, ray.direction_inv, dirIsNeg)) {
+        return isect;
+    }
+    
+    // Leaf node: check intersection with the object
+    if (node->left == nullptr && node->right == nullptr) {
+        isect = node->object->getIntersection(ray);
+        return isect;
+    }
+    
+    // Internal node: recursively check left and right children
+    Intersection hit1 = getIntersection(node->left, ray);
+    Intersection hit2 = getIntersection(node->right, ray);
+    
+    // Return the closer intersection
+    if (hit1.distance < hit2.distance) {
+        return hit1;
+    } else {
+        return hit2;
+    }
 }

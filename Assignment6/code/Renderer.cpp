@@ -33,8 +33,10 @@ void Renderer::Render(const Scene& scene)
             //  vector that passes through it.
             // Also, don't forget to multiply both of them with the variable
             // *scale*, and x (horizontal) variable with the *imageAspectRatio*
+            float x = (2 * (((float)i + 0.5) / scene.width) - 1) * scale * imageAspectRatio;
+            float y = (2 * (((float)j + 0.5) / scene.height) - 1) * -1 * scale;
 
-            // Don't forget to normalize this direction!
+            Vector3f dir = normalize(Vector3f(x, y, -1)); // Don't forget to normalize this direction!
 
         }
         UpdateProgress(j / (float)scene.height);

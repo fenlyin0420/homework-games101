@@ -223,14 +223,18 @@ void Renderer::Render(const Scene& scene)
         for (int i = 0; i < scene.width; ++i)
         {
             // generate primary ray direction
-            float x;
-            float y;
             // TODO: Find the x and y positions of the current pixel to get the direction
             // vector that passes through it.
             // Also, don't forget to multiply both of them with the variable *scale*, and
             // x (horizontal) variable with the *imageAspectRatio*            
 
-            Vector3f dir = Vector3f(x, y, -1); // Don't forget to normalize this direction!
+            //  +0.5是取像素中间的光线
+            //  ((float)i + 0.5)/scene.width 和 ((float)j + 0.5) / scene.height 是把屏幕转换到为以左上角为原点，x和y轴最大值为1的坐标系中
+            //  2*(x - 1), 2*(y - 1)*-1 是把坐标系原点平移到中心，也就是转换到以屏幕中心为原点，[-1，1]的坐标系，y轴需要从向下转换成向上，所以乘以-1
+            float x = (2 * (((float)i + 0.5) / scene.width) - 1) * scale * imageAspectRatio;
+            float y = (2 * (((float)j + 0.5) / scene.height) - 1) * -1 * scale;
+
+            Vector3f dir = normalize(Vector3f(x, y, -1)); // Don't forget to normalize this direction!
             framebuffer[m++] = castRay(eye_pos, dir, scene, 0);
         }
         UpdateProgress(j / (float)scene.height);
